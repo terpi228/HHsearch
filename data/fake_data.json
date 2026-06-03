@@ -1,0 +1,225 @@
+{
+  "companies": [
+    {
+      "id": 1,
+      "name": "Яндекс",
+      "url": "https://hh.ru/employer/1",
+      "description": "IT-компания, поисковая система, сервисы такси, доставки"
+    },
+    {
+      "id": 2,
+      "name": "Сбер",
+      "url": "https://hh.ru/employer/2",
+      "description": "Банк, экосистема: облако, маркетплейс, кино"
+    },
+    {
+      "id": 3,
+      "name": "Тинькофф",
+      "url": "https://hh.ru/employer/3",
+      "description": "Банк, финтех, разработка мобильных приложений"
+    }
+  ],
+  "vacancies_response": {
+    "found": 13,
+    "page": 0,
+    "pages": 1,
+    "per_page": 100,
+    "items": [
+      {
+        "id": "101",
+        "name": "Python разработчик",
+        "salary": {
+          "from": 150000,
+          "to": 200000,
+          "currency": "RUR",
+          "gross": true
+        },
+        "employer": {
+          "id": "1",
+          "name": "Яндекс"
+        },
+        "alternate_url": "https://hh.ru/vacancy/101"
+      },
+      {
+        "id": "102",
+        "name": "Java разработчик",
+        "salary": {
+          "from": 140000,
+          "to": 190000,
+          "currency": "RUR",
+          "gross": true
+        },
+        "employer": {
+          "id": "1",
+          "name": "Яндекс"
+        },
+        "alternate_url": "https://hh.ru/vacancy/102"
+      },
+      {
+        "id": "103",
+        "name": "DevOps инженер",
+        "salary": {
+          "from": 170000,
+          "to": 230000,
+          "currency": "RUR",
+          "gross": true
+        },
+        "employer": {
+          "id": "1",
+          "name": "Яндекс"
+        },
+        "alternate_url": "https://hh.ru/vacancy/103"
+      },
+      {
+        "id": "104",
+        "name": "Аналитик данных",
+        "salary": {
+          "from": 120000,
+          "to": 160000,
+          "currency": "RUR",
+          "gross": true
+        },
+        "employer": {
+          "id": "1",
+          "name": "Яндекс"
+        },
+        "alternate_url": "https://hh.ru/vacancy/104"
+      },
+      {
+        "id": "105",
+        "name": "Менеджер продукта",
+        "salary": {
+          "from": 180000,
+          "to": 250000,
+          "currency": "RUR",
+          "gross": true
+        },
+        "employer": {
+          "id": "1",
+          "name": "Яндекс"
+        },
+        "alternate_url": "https://hh.ru/vacancy/105"
+      },
+      {
+        "id": "201",
+        "name": "Data Scientist",
+        "salary": {
+          "from": 160000,
+          "to": 210000,
+          "currency": "RUR",
+          "gross": true
+        },
+        "employer": {
+          "id": "2",
+          "name": "Сбер"
+        },
+        "alternate_url": "https://hh.ru/vacancy/201"
+      },
+      {
+        "id": "202",
+        "name": "Backend разработчик (Go)",
+        "salary": {
+          "from": 150000,
+          "to": 200000,
+          "currency": "RUR",
+          "gross": true
+        },
+        "employer": {
+          "id": "2",
+          "name": "Сбер"
+        },
+        "alternate_url": "https://hh.ru/vacancy/202"
+      },
+      {
+        "id": "203",
+        "name": "Android разработчик",
+        "salary": {
+          "from": 140000,
+          "to": 180000,
+          "currency": "RUR",
+          "gross": true
+        },
+        "employer": {
+          "id": "2",
+          "name": "Сбер"
+        },
+        "alternate_url": "https://hh.ru/vacancy/203"
+      },
+      {
+        "id": "204",
+        "name": "Системный аналитик",
+        "salary": {
+          "from": 130000,
+          "to": 170000,
+          "currency": "RUR",
+          "gross": true
+        },
+        "employer": {
+          "id": "2",
+          "name": "Сбер"
+        },
+        "alternate_url": "https://hh.ru/vacancy/204"
+      },
+      {
+        "id": "301",
+        "name": "iOS разработчик",
+        "salary": {
+          "from": 160000,
+          "to": 210000,
+          "currency": "RUR",
+          "gross": true
+        },
+        "employer": {
+          "id": "3",
+          "name": "Тинькофф"
+        },
+        "alternate_url": "https://hh.ru/vacancy/301"
+      },
+      {
+        "id": "302",
+        "name": "Frontend разработчик (React)",
+        "salary": {
+          "from": 140000,
+          "to": 190000,
+          "currency": "RUR",
+          "gross": true
+        },
+        "employer": {
+          "id": "3",
+          "name": "Тинькофф"
+        },
+        "alternate_url": "https://hh.ru/vacancy/302"
+      },
+      {
+        "id": "303",
+        "name": "QA инженер",
+        "salary": {
+          "from": 110000,
+          "to": 150000,
+          "currency": "RUR",
+          "gross": true
+        },
+        "employer": {
+          "id": "3",
+          "name": "Тинькофф"
+        },
+        "alternate_url": "https://hh.ru/vacancy/303"
+      },
+      {
+        "id": "304",
+        "name": "Sales manager",
+        "salary": {
+          "from": 90000,
+          "to": 130000,
+          "currency": "RUR",
+          "gross": true
+        },
+        "employer": {
+          "id": "3",
+          "name": "Тинькофф"
+        },
+        "alternate_url": "https://hh.ru/vacancy/304"
+      }
+    ]
+  }
+}
