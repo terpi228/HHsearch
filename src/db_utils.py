@@ -1,7 +1,7 @@
+import os
+import json
 import psycopg2
 from dotenv import load_dotenv 
-import os
-from json import load
 
 class DBManager:
     
@@ -62,11 +62,12 @@ class DBManager:
     
 
     def load_fake_data_from_json(self):
-        '''Загрузка временного JSON файл'''
-        with open('data/fake_data.json', 'r', encoding='UTF-8') as f:
-            data = load(f)
-        return data
-
+        # Поднимаемся из src в корень, затем заходим в data
+        base_dir = os.path.dirname(os.path.dirname(__file__))  # корень HHsearch
+        file_path = os.path.join(base_dir, 'data', 'fake_data.json')
+        with open(file_path, 'r', encoding='UTF-8') as f:
+            return json.load(f)
+  
 
     def insert_companies(self, companies):
         conn = self.connect_db()
@@ -75,14 +76,13 @@ class DBManager:
             return
         try:
             with conn.cursor() as cur:
-                for comp in companies:   
+                for comp in companies:
                     cur.execute("""
                         INSERT INTO companies (company_id, name, url, description)
                         VALUES (%s, %s, %s, %s)
                         ON CONFLICT (company_id) DO NOTHING;
                     """, (comp['id'], comp['name'], comp.get('url', ''), comp.get('description', '')))
-                conn.commit()                    
-                print(f'Успешно обработано {len(companies)} компаний')
+                conn.commit()
         except psycopg2.Error as e:
             print(f'Ошибка {e} в insert_companies')
             conn.rollback()
@@ -136,32 +136,119 @@ class DBManager:
         """Полностью заполняет БД фейковыми данными."""
         data = self.load_fake_data_from_json()
         companies = data['companies']
-        vacancies = data['vacancies']
+        
+        # Преобразуем вакансии из формата API в формат для вставки
+        vacancies_list = []
+        for item in data['vacancies_response']['items']:
+            salary = item.get('salary')
+            salary_from = salary.get('from') if salary else None
+            salary_to = salary.get('to') if salary else None
+            vacancies_list.append({
+                'id': int(item['id']),
+                'company_id': int(item['employer']['id']),
+                'title': item['name'],
+                'salary_from': salary_from,
+                'salary_to': salary_to,
+                'url': item.get('alternate_url', '')
+            })
         
         self.clear_tables()
         self.insert_companies(companies)
-        self.insert_vacancies(vacancies)
-
+        self.insert_vacancies(vacancies_list)
 
 
 
 #====================Работа с таблицей==============================
     def get_companies_and_vacancies_count(self):
-        pass
+        """Количество вакансий по каждой компании"""
+        conn = self.connect_db()
+        if not conn:
+            return []
+        try:
+            with conn.cursor() as cur:
+                cur.execute("""
+                    SELECT c.name, COUNT(v.vacancies_id)
+                    FROM companies c
+                    LEFT JOIN vacancies v USING(company_id)
+                    GROUP BY c.company_id
+                    ORDER BY 2 DESC
+                """)
+                return cur.fetchall()
+        finally:
+            conn.close()
+
     def get_all_vacancies(self):
-        pass
+        """Все вакансии с названием компании, зарплатой и ссылкой"""
+        conn = self.connect_db()
+        if not conn:
+            return []
+        try:
+            with conn.cursor() as cur:
+                cur.execute("""
+                    SELECT v.title, c.name, v.salary_from, v.salary_to, v.url
+                    FROM vacancies v
+                    JOIN companies c USING(company_id)
+                """)
+                return cur.fetchall()
+        finally:
+            conn.close()
+
     def get_avg_salary(self):
-        pass
+        """Средняя зарплата (среднее между from и to) по всем вакансиям"""
+        conn = self.connect_db()
+        if not conn:
+            return 0
+        try:
+            with conn.cursor() as cur:
+                cur.execute("""
+                    SELECT AVG((COALESCE(salary_from, 0) + COALESCE(salary_to, 0)) / 2.0)
+                    FROM vacancies
+                    WHERE salary_from IS NOT NULL OR salary_to IS NOT NULL
+                """)
+                return cur.fetchone()[0] or 0
+        finally:
+            conn.close()
+
     def get_vacancies_with_higher_salary(self):
-        pass
-    def get_vacancies_with_keyword(self):
-        pass
+        """Вакансии с зарплатой выше средней"""
+        avg = self.get_avg_salary()
+        conn = self.connect_db()
+        if not conn:
+            return []
+        try:
+            with conn.cursor() as cur:
+                cur.execute("""
+                    SELECT v.title, c.name, v.salary_from, v.salary_to, v.url
+                    FROM vacancies v
+                    JOIN companies c USING(company_id)
+                    WHERE (COALESCE(salary_from, 0) + COALESCE(salary_to, 0)) / 2.0 > %s
+                """, (avg,))
+                return cur.fetchall()
+        finally:
+            conn.close()
+
+    def get_vacancies_with_keyword(self, keyword):
+        """Вакансии, содержащие ключевое слово в названии"""
+        conn = self.connect_db()
+        if not conn:
+            return []
+        try:
+            with conn.cursor() as cur:
+                cur.execute("""
+                    SELECT v.title, c.name, v.salary_from, v.salary_to, v.url
+                    FROM vacancies v
+                    JOIN companies c USING(company_id)
+                    WHERE v.title ILIKE %s
+                """, (f'%{keyword}%',))
+                return cur.fetchall()
+        finally:
+            conn.close()
 
 if __name__ == '__main__':
     db = DBManager()
-    db.create_db()           # создаём таблицы, если их нет
-    db.seed_fake_data()      # заливаем тестовые данные
-    
-    # Теперь можно вызывать методы аналитики
-    result = db.get_companies_and_vacancies_count()
-    print(result)
+    db.create_db()
+    db.seed_fake_data()
+    print(db.get_all_vacancies())
+    print(db.get_avg_salary())
+    print(db.get_companies_and_vacancies_count())
+    print(db.get_vacancies_with_keyword("разработчик"))
