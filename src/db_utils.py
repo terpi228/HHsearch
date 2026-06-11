@@ -63,7 +63,7 @@ class DBManager:
 
     def load_fake_data_from_json(self):
         # Поднимаемся из src в корень, затем заходим в data
-        base_dir = os.path.dirname(os.path.dirname(__file__))  # корень HHsearch
+        base_dir = os.path.dirname(os.path.dirname(__file__))
         file_path = os.path.join(base_dir, 'data', 'fake_data.json')
         with open(file_path, 'r', encoding='UTF-8') as f:
             return json.load(f)
