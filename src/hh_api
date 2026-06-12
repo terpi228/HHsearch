@@ -1,0 +1,35 @@
+import requests
+
+class HedHunterAPI():   
+    def __init__(self):
+        self.base_url = "https://api.hh.ru/vacancies"
+        self.headers = {
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
+                'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
+                'Accept-Language': 'ru-RU,ru;q=0.8,en-US;q=0.5,en;q=0.3',
+                'Accept-Encoding': 'gzip, deflate',
+                'Connection': 'keep-alive',
+                'Upgrade-Insecure-Requests': '1',
+            }
+
+    def check_conect(self):
+        try:
+            response = requests.get(
+                self.base_url, 
+                headers=self.headers, 
+                params={'per_page': 1, 'host':'hh.ru'},
+                timeout=5,
+                verify=True
+            )
+            print(f"Статус: {response.status_code}")
+            if response.status_code != 200:
+                print(f"Текст ошибки: {response.text[:200]}")
+            return response.status_code == 200
+        except Exception as e:
+            print(f"Исключение: {e}")
+            return False
+        
+if __name__ == "__main__":
+    api = HedHunterAPI()           
+    result = api.check_conect()    
+    print(result)
